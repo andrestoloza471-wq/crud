@@ -1,0 +1,10 @@
+{% extends 'crud/base.html' %}
+{% block content %}
+    <h2>¿Eliminar "{{ libro.titulo }}"?</h2>
+    <p>Esta acción no se puede deshacer.</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Sí, eliminar definitivamente</button>
+        <a href="{% url 'lista_libros' %}">Cancelar</a>
+    </form>
+{% endblock %}

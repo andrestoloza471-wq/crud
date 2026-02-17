@@ -1,0 +1,33 @@
+{% extends 'crud/base.html' %}
+{% block content %}
+    <h2>Listado de Libros</h2>
+    <form method="get">
+        <input type="text" name="q" placeholder="Buscar..." value="{{query}}">
+        <select name="order">
+            <option value="titulo" {% if order == 'titulo' %}selected{% endif %}>Titulo</option>
+            <option value="autor" {% if order == 'autor' %}selected{% endif %}>Autor</option>
+        </select>
+    </form>
+    <ul>
+        {% for libro in page_obj %}
+            <li>
+                <a href="{% url 'detalle_libro' libro.pk}">{{ libro.titulo }}</a> - {{ libro.autor }} 
+                {% if user.is_authenticated %}
+                    [<a href="{% url 'editar_libro' libro.pk %}">Editar</a>]
+                    [<a href="{% url 'eliminar_libro' libro.pk %}">Borrar</a>]
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+    <div class="pagination">
+        {% if page_obj.has_previous %}
+            <a href="?page=1&q={{ query }}&order={{ order }}">&laquo; Primera</a>
+            <a href="?page={{ page_obj.previous_page_number }}&q={{ query }}&order={{ order }}">Anterior</a>
+        {% endif %}
+        Pagina {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}
+        {% if page_obj.has_next %}
+            <a href="?page={{ page_onj.next_page_number }}&q={{ query }}&order={{ order }}">Siguiente</a>
+            <a href="?page={{ page_obj.paginator.num_pages }}&q={{ query }}&order={{ order }}">Ultima &raquo;</a>
+        {% endif %}
+    </div>
+{% endblock %}

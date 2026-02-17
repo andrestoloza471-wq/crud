@@ -1,0 +1,9 @@
+{% extends 'crud/base.html' %}
+{% block content %}
+    <h2>{{ libro.titulo }}</h2>
+    <p><strong>Autor:</strong> {{ libro.author }}</p>
+    <p><strong>Publicado el:</strong>{{ libro.fecha_publicacion }}</p>
+    <p><strong>Resumen:</strong>{{ libro.reumen }}</p>
+    <hr>
+    <a href="{% url 'lista_libros' %}">Volver al listado</a>
+{% endblock %}
